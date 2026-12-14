@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rune Radar · every Etchy launch, live</title>
+<meta name="description" content="Every Etchy launch, live. First or same ticker, checked as it lands. Free.">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="rr-data" content="https://raw.githubusercontent.com/runeradar/runeradar/data/">
+<meta name="rr-x" content="https://x.com/rune_radar">
+<meta name="rr-ca" content="BmrfAKcXBDYkNAdzELKBr5eBBB5YUDdWjWTjeVrTETCH">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rune Radar">
+<meta property="og:description" content="Every Etchy launch, live. Same ticker, same links, same creator, flagged as it lands.">
+<meta property="og:image" content="https://etchradar.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://etchradar.com/assets/og.png">
+<link rel="preload" href="assets/fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://raw.githubusercontent.com/runeradar/runeradar/data/index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Rune Radar home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="rrg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#f7931a"/></linearGradient></defs><circle cx="16" cy="16" r="14.5" fill="#120d08" stroke="url(#rrg0)" stroke-width="2.2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#ffb547" stroke-opacity=".28" stroke-width="1.1"/><path d="M16 16 L10.18 3.27 A14 14 0 0 1 24.14 4.61 Z" fill="#f7931a" fill-opacity=".26"/><line x1="16" y1="16" x2="23.56" y2="5.43" stroke="#ffc36e" stroke-width="1.7" stroke-linecap="round"/><circle cx="21.58" cy="8.19" r="2.3" fill="#ffe2b0" stroke="#3dffa8" stroke-width=".9"/><circle cx="11.34" cy="21.22" r="1.5" fill="#f7931a"/><circle cx="23.43" cy="21.09" r="1.4" fill="#f7931a"/><circle cx="16" cy="16" r="1.1" fill="#ffc36e"/></svg><span>Rune Radar</span></a>
+    <div class="topr">
+      <a class="iconbtn" id="srchbtn" href="./" aria-label="Search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="cachip" id="calink" type="button" data-copy="" data-copied="Copied" aria-label="Copy the $RADAR contract address" title="Copy $RADAR CA" hidden><span class="lbl">$RADAR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+      <a class="iconbtn" id="xlink" href="#" target="_blank" rel="noopener" aria-label="Rune Radar on X" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
+    </div>
+  </div>
+</header>
+<section class="coinbar" id="coinbar" aria-label="$RADAR, official coin of Rune Radar" hidden>
+  <div class="wrap">
+    <div class="cb-id">
+      <img src="assets/radar-pfp-96.png" width="44" height="44" alt="">
+      <div class="cb-name"><b>$RADAR</b><span>Official coin of Rune Radar</span></div>
+      <button class="cb-ca" id="cbca" type="button" data-copy="" data-copied="Copied" aria-label="Copy the full $RADAR contract address"><span class="lbl mono" id="cbcashort"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+    </div>
+    <div class="cb-act">
+      <a class="btn primary" id="cbbuy" href="#" target="_blank" rel="noopener">Buy on Etchy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="btn ghost" id="cbchart" href="./">Info</a>
+    </div>
+  </div>
+</section>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-g">
+      <div class="hero-a">
+        <div class="eyebrow"><span class="livedot" id="live"></span><span id="livetxt">Live on Etchy</span></div>
+        <h1><span class="l">Every Etchy launch.</span> <em class="l">Flagged live.</em></h1>
+        <p class="lede">First or same ticker, checked as it lands.</p>
+      </div>
+      <div class="scope" id="scope" aria-label="Radar of launches in the last 6 hours">
+        <canvas id="cv"></canvas>
+        <div class="blips" id="blips"></div>
+        <div class="center"><b id="cnt">–</b><span>launches · 6h</span></div>
+      </div>
+      <div class="hero-b">
+        <label class="bigsearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Paste a CA, $TICKER or wallet" autocomplete="off" spellcheck="false" aria-label="Search a contract address, ticker or wallet">
+          <kbd>/</kbd>
+        </label>
+        <div class="istats"><span><b id="s1">–</b> launches 1h</span><span><b id="s2">–</b> firsts 24h</span><span><b id="s3">–</b> same ticker 24h</span></div>
+        <div class="key"><span><i class="kf"></i>First</span><span><i class="ks"></i>Same ticker</span><span class="kc">Centre now · rim 6 h</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="bar">
+        <h2>Latest launches</h2>
+        <div class="seg" role="group" aria-label="Filter">
+          <button data-f="all" aria-pressed="true">All</button>
+          <button data-f="first" aria-pressed="false">Firsts</button>
+          <button data-f="same" aria-pressed="false">Same ticker</button>
+        </div>
+      </div>
+      <div class="listhd" aria-hidden="true"><span></span><span>Launch</span><span></span><span class="r">Mcap</span><span class="r">Age</span></div>
+      <div class="list" id="feed"><div class="frow sk"></div><div class="frow sk"></div><div class="frow sk"></div><div class="frow sk"></div><div class="frow sk"></div><div class="frow sk"></div><div class="frow sk"></div><div class="frow sk"></div></div>
+      <a class="btn seeall" href="live">See all launches <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="bar"><h2>Most repeated <small>24h</small></h2></div>
+      <div class="hot" id="hot"></div>
+    </div>
+  </section>
+</main>
+
+<main id="livepage" class="page" hidden>
+  <div class="wrap">
+    <a class="back" href="./">← Home</a>
+    <div class="bar">
+      <h2>All launches</h2>
+      <div class="seg" role="group" aria-label="Filter">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="first" aria-pressed="false">Firsts</button>
+        <button data-f="same" aria-pressed="false">Same ticker</button>
+      </div>
+    </div>
+    <div class="listhd" aria-hidden="true"><span></span><span>Launch</span><span></span><span class="r">Mcap</span><span class="r">Age</span></div>
+    <div class="list" id="feedall"></div>
+    <div class="upd mono" id="upd"></div>
+  </div>
+</main>
+
+<main id="coin" class="page" hidden>
+  <div class="wrap" id="coinwrap"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="f1">
+      <a class="brand sm" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="rrg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#f7931a"/></linearGradient></defs><circle cx="16" cy="16" r="14.5" fill="#120d08" stroke="url(#rrg1)" stroke-width="2.2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#ffb547" stroke-opacity=".28" stroke-width="1.1"/><path d="M16 16 L10.18 3.27 A14 14 0 0 1 24.14 4.61 Z" fill="#f7931a" fill-opacity=".26"/><line x1="16" y1="16" x2="23.56" y2="5.43" stroke="#ffc36e" stroke-width="1.7" stroke-linecap="round"/><circle cx="21.58" cy="8.19" r="2.3" fill="#ffe2b0" stroke="#3dffa8" stroke-width=".9"/><circle cx="11.34" cy="21.22" r="1.5" fill="#f7931a"/><circle cx="23.43" cy="21.09" r="1.4" fill="#f7931a"/><circle cx="16" cy="16" r="1.1" fill="#ffc36e"/></svg><span>Rune Radar</span></a>
+      <span class="footca" id="footca" hidden><span>$RADAR CA</span><button class="cb-full mono" id="footcabtn" type="button" data-copy="" data-copied="Copied" aria-label="Copy the full $RADAR contract address"><span class="lbl" id="footcatxt"></span></button></span>
+      <a class="iconbtn sm" id="xlink2" href="#" target="_blank" rel="noopener" aria-label="Rune Radar on X" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
+    </div>
+    <div class="f2">
+      <span>Independent. Not affiliated with Etchy.</span>
+      <span>Data: Etchy's public API · facts, not advice</span>
+      <span id="built"></span>
+    </div>
+  </div>
+</footer>
+<div class="mbar" id="mbar" hidden>
+  <button class="cb-ca" id="mbca" type="button" data-copy="" data-copied="Copied" aria-label="Copy the full $RADAR contract address"><span class="lbl">$RADAR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+  <a class="btn primary" id="mbbuy" href="#" target="_blank" rel="noopener"><img src="assets/radar-pfp-96.png" width="20" height="20" alt="">Buy $RADAR <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

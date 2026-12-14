@@ -1,0 +1,4 @@
+Inter, Inter Tight and JetBrains Mono are licensed under the SIL Open Font License, Version 1.1.
+Inter: Copyright The Inter Project Authors. Inter Tight: Copyright The Inter Tight Project Authors.
+JetBrains Mono: Copyright The JetBrains Mono Project Authors.
+Full license text: https://openfontlicense.org
